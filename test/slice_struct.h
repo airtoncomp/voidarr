@@ -25,6 +25,8 @@ static void test_slice_struct()
         printf("[%zu]: {c = '%c', i = %d, f = %f}\n",
             i, slice[i].c, slice[i].i, slice[i].f);
     }
+
+    free(slice);
 }
 
 #endif
