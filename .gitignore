@@ -1,0 +1,69 @@
+# --- C Build Artifacts ---
+# Prerequisites & dependency files
+*.d
+
+# Object files
+*.o
+*.ko
+*.obj
+*.elf
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Libraries & shared objects
+*.a
+*.la
+*.lo
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+
+# Executables & binaries
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+*.dwo
+
+# Common build directories
+build/
+bin/
+obj/
+
+# --- Vim & Editor Files ---
+# Swap files (avoids false positives on .svg/.swf)
+[._]*.s[a-v][a-z]
+!*.svg
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+
+# Backup & persistent undo
+*~
+[._]*.un~
+
+# Session & netrw history
+Session.vim
+Sessionx.vim
+.netrwhist
+
+# Ctags / Gtags
+tags
+TAGS
+GPATH
+GRTAGS
+GTAGS
+
