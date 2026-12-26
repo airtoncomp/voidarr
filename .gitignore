@@ -1,4 +1,5 @@
-# --- C Build Artifacts ---
+out 
+
 # Prerequisites & dependency files
 *.d
 
