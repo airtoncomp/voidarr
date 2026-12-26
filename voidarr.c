@@ -66,3 +66,10 @@ void *slice_arr_from(const void *arr, size_t len, size_t type_sz, size_t begin)
 {
     return slice_arr(arr, len, type_sz, begin, len - 1);
 }
+
+void iterate_op(void *arr, size_t len, void (*operator_cb)(void *arr, size_t idx, const void *), const void *op_arg)
+{
+    for (size_t i = 0; i < len; i++) {
+         operator_cb(arr, i, op_arg);
+    }
+}
