@@ -22,7 +22,11 @@
 #ifndef _VOIDARR_H
 #define _VOIDARR_H
 
+/* Used to typecast callback function */
+#define ITERATOR_OP_CAST(x) ((void (*)(void *, size_t, const void *)) x)
+
 void *slice_arr(const void *arr, size_t len, size_t type_sz, size_t begin, size_t end);
 void *slice_arr_from(const void *arr, size_t len, size_t type_sz, size_t begin);
+void iterate_op(void *arr, size_t len, void (*operator_cb)(void *arr, size_t idx, const void *), const void *op_arg);
 
 #endif
