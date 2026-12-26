@@ -49,13 +49,13 @@ static void copy_bytes(void *slice, const void *arr, size_t offset, size_t bytes
 void *slice_arr(const void *arr, size_t len, size_t type_sz, size_t begin, size_t end)
 {
     if (check_idx_range(begin, end, len))
-        return NULL;
+        return nullptr;
 
     size_t count = (end + 1) - begin;
 
     void *slice = alloc_bytes(type_sz * count);
     if (!slice)
-        return NULL;
+        return nullptr;
 
     copy_bytes(slice, arr, begin * type_sz, type_sz * count);
 
@@ -72,4 +72,41 @@ void iterate_op(void *arr, size_t len, void (*operator_cb)(void *arr, size_t idx
     for (size_t i = 0; i < len; i++) {
          operator_cb(arr, i, op_arg);
     }
+}
+
+void *iterate_get_elem_when(const void *arr, size_t len, size_t type_sz, size_t *out_len,
+                            bool (*cmp)(const void *, const void *), const void *cmp_elem)
+{
+    bool indexes[len];
+    memset(indexes, false, sizeof(bool) * len);
+
+    size_t count = 0;
+    for (size_t i = 0; i < len; i++) {
+        #pragma GCC diagnostic push
+        #pragma GCC diagnostic ignored "-Wpointer-arith"
+            if (cmp(arr + (i * type_sz), cmp_elem)) {
+                count++;
+                indexes[i] = true;
+            }
+        #pragma GCC diagnostic pop
+    }
+    
+    void *slice = alloc_bytes(type_sz * count);
+    if (!slice)
+        return nullptr;
+
+    size_t j = 0;
+    for (size_t i = 0; i < len; i++) {
+        #pragma GCC diagnostic push
+        #pragma GCC diagnostic ignored "-Wpointer-arith"
+            if (indexes[i]) {
+                copy_bytes(slice + (j * type_sz), arr, i * type_sz, type_sz);
+                j++;
+            }
+        #pragma GCC diagnostic pop
+    }
+
+    *out_len = count;
+
+    return slice;
 }
