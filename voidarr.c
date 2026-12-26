@@ -64,5 +64,5 @@ void *slice_arr(const void *arr, size_t len, size_t type_sz, size_t begin, size_
 
 void *slice_arr_from(const void *arr, size_t len, size_t type_sz, size_t begin)
 {
-    return slice_arr(arr, len, type_sz, begin, len);
+    return slice_arr(arr, len, type_sz, begin, len - 1);
 }
